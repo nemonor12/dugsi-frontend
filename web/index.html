@@ -43,43 +43,243 @@
   <link rel="manifest" href="manifest.json">
 
   <title>Kobac - School Management System</title>
+  
+  <style>
+    /* PWA Install Button Styles */
+    #pwa-install-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #0175C2 0%, #023471 100%);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(1, 117, 194, 0.4);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    
+    #pwa-install-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(1, 117, 194, 0.5);
+    }
+    
+    #pwa-install-button:active {
+      transform: translateY(0);
+    }
+    
+    #pwa-install-button.show {
+      display: flex;
+    }
+    
+    #pwa-install-button .icon {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+    
+    /* iOS Install Instructions */
+    #ios-install-instructions {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      border: 2px solid #0175C2;
+      border-radius: 12px;
+      padding: 16px 20px;
+      max-width: 300px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+    
+    #ios-install-instructions.show {
+      display: flex;
+    }
+    
+    #ios-install-instructions .title {
+      font-weight: 600;
+      color: #023471;
+      font-size: 16px;
+      margin: 0;
+    }
+    
+    #ios-install-instructions .steps {
+      color: #333;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0;
+    }
+    
+    #ios-install-instructions .close-btn {
+      align-self: flex-end;
+      background: #0175C2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      #pwa-install-button {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        width: auto;
+        justify-content: center;
+        padding: 14px 20px;
+        font-size: 15px;
+      }
+      
+      #ios-install-instructions {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        max-width: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <!-- PWA Install Button -->
+  <button id="pwa-install-button" aria-label="Install App">
+    <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+    </svg>
+    Install App
+  </button>
+  
+  <!-- iOS Install Instructions -->
+  <div id="ios-install-instructions">
+    <h3 class="title">Install Kobac</h3>
+    <p class="steps">
+      1. Tap the <strong>Share</strong> button<br>
+      2. Scroll down and tap <strong>"Add to Home Screen"</strong><br>
+      3. Tap <strong>"Add"</strong> to confirm
+    </p>
+    <button class="close-btn" onclick="document.getElementById('ios-install-instructions').classList.remove('show')">Got it</button>
+  </div>
+  
   <script>
     // PWA Install Prompt Handler
     let deferredPrompt;
+    const installButton = document.getElementById('pwa-install-button');
+    const iosInstructions = document.getElementById('ios-install-instructions');
     
-    window.addEventListener('beforeinstallprompt', (e) => {
-      // Prevent Chrome 67 and earlier from automatically showing the prompt
-      e.preventDefault();
-      // Stash the event so it can be triggered later
-      deferredPrompt = e;
+    // Check if app is already installed
+    function isInstalled() {
+      return window.matchMedia('(display-mode: standalone)').matches || 
+             window.navigator.standalone === true ||
+             document.referrer.includes('android-app://');
+    }
+    
+    // Check if iOS
+    function isIOS() {
+      return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    }
+    
+    // Check if already installed
+    if (isInstalled()) {
+      console.log('PWA already installed');
+      installButton.style.display = 'none';
+      iosInstructions.classList.remove('show');
+    } else {
+      // Handle beforeinstallprompt event (Android Chrome, Desktop Chrome)
+      window.addEventListener('beforeinstallprompt', (e) => {
+        // Prevent Chrome from automatically showing the prompt
+        e.preventDefault();
+        // Stash the event so it can be triggered later
+        deferredPrompt = e;
+        
+        // Show install button
+        installButton.classList.add('show');
+        console.log('PWA install prompt available');
+      });
       
-      // Optional: Show custom install button/UI
-      // You can dispatch a custom event or update UI here
-      console.log('PWA install prompt available');
+      // Handle iOS Safari
+      if (isIOS()) {
+        // Check if in standalone mode (already installed)
+        const isInStandaloneMode = window.navigator.standalone === true;
+        
+        if (!isInStandaloneMode) {
+          // Show iOS install instructions after a delay
+          setTimeout(() => {
+            // Only show if user hasn't dismissed it before (check localStorage)
+            const dismissed = localStorage.getItem('ios-install-dismissed');
+            if (!dismissed) {
+              iosInstructions.classList.add('show');
+              
+              // Auto-hide after 10 seconds
+              setTimeout(() => {
+                iosInstructions.classList.remove('show');
+              }, 10000);
+            }
+          }, 3000);
+        }
+      }
+      
+      // Install button click handler
+      installButton.addEventListener('click', async () => {
+        if (!deferredPrompt) {
+          console.log('Install prompt not available');
+          return;
+        }
+        
+        // Show the install prompt
+        deferredPrompt.prompt();
+        
+        // Wait for user response
+        const { outcome } = await deferredPrompt.userChoice;
+        
+        if (outcome === 'accepted') {
+          console.log('User accepted the install prompt');
+          installButton.classList.remove('show');
+        } else {
+          console.log('User dismissed the install prompt');
+        }
+        
+        // Clear the deferredPrompt
+        deferredPrompt = null;
+      });
+      
+      // Track when app is installed
+      window.addEventListener('appinstalled', (evt) => {
+        console.log('PWA was installed');
+        deferredPrompt = null;
+        installButton.classList.remove('show');
+        iosInstructions.classList.remove('show');
+      });
+    }
+    
+    // Close iOS instructions handler
+    document.querySelector('#ios-install-instructions .close-btn').addEventListener('click', () => {
+      localStorage.setItem('ios-install-dismissed', 'true');
+      iosInstructions.classList.remove('show');
     });
     
-    // Optional: Function to trigger install prompt programmatically
+    // Expose install function globally (for Flutter to call if needed)
     window.installPWA = function() {
       if (deferredPrompt) {
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult) => {
-          if (choiceResult.outcome === 'accepted') {
-            console.log('User accepted the install prompt');
-          } else {
-            console.log('User dismissed the install prompt');
-          }
-          deferredPrompt = null;
-        });
+        installButton.click();
+      } else if (isIOS()) {
+        iosInstructions.classList.add('show');
       }
     };
-    
-    // Track when app is installed
-    window.addEventListener('appinstalled', (evt) => {
-      console.log('PWA was installed');
-      deferredPrompt = null;
-    });
   </script>
   
   <script src="flutter_bootstrap.js" async></script>
