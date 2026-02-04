@@ -8,18 +8,18 @@ import 'package:kobac/teacher/pages/notices_screen.dart';
 import 'package:kobac/teacher/pages/quizzes_screen.dart';
 import 'package:kobac/teacher/pages/students_screen.dart';
 import 'package:kobac/teacher/pages/teacher_classes.dart';
-import 'package:kobac/teacher/pages/teacher_day_classes.dart';
-import 'package:kobac/teacher/pages/teacher_exams.dart';
 import 'package:kobac/teacher/pages/teacher_profile.dart';
 import 'package:kobac/teacher/pages/weakly_schedule.dart';
 import 'package:kobac/teacher/pages/notifications.dart'; // <- Import for notifications screen
 
-// =======================
-//  BRAND COLORS (STRICT)
-// =======================
-const Color _kPrimaryColor = Color(0xFF023471); // Dark Blue
-const Color _kAccentColor = Color(0xFF5AB04B); // Orange
-const Color _kBGColor = Color(0xFFF8F9FA); // Very Light Gray
+Color _primary(BuildContext context) => Theme.of(context).colorScheme.primary;
+Color _accent(BuildContext context) => Theme.of(context).colorScheme.secondary;
+Color _bg(BuildContext context) => Theme.of(context).colorScheme.background;
+Color _surface(BuildContext context) => Theme.of(context).colorScheme.surface;
+Color _onPrimary(BuildContext context) => Theme.of(context).colorScheme.onPrimary;
+Color _onSurface(BuildContext context) => Theme.of(context).colorScheme.onSurface;
+Color _onSurfaceVariant(BuildContext context) =>
+    Theme.of(context).colorScheme.onSurfaceVariant;
 
 /// Teacher Dashboard screen with:
 /// - Redesigned layout: Modern, clean card sections
@@ -68,16 +68,16 @@ class TeacherDashboardScreen extends StatelessWidget {
     final bool isSmallScreen = width < 410;
 
     return Scaffold(
-      backgroundColor: _kBGColor,
+      backgroundColor: _bg(context),
       appBar: AppBar(
-        backgroundColor: _kPrimaryColor,
+        backgroundColor: _primary(context),
         elevation: 1.6,
         centerTitle: true,
-        iconTheme: const IconThemeData(color: Colors.white),
-        title: const Text(
+        iconTheme: IconThemeData(color: _onPrimary(context)),
+        title: Text(
           'Teacher Dashboard',
           style: TextStyle(
-            color: Colors.white,
+            color: _onPrimary(context),
             fontWeight: FontWeight.bold,
             fontSize: 22,
             overflow: TextOverflow.ellipsis,
@@ -91,7 +91,6 @@ class TeacherDashboardScreen extends StatelessWidget {
               IconButton(
                 icon: const Icon(
                   Icons.notifications_rounded,
-                  color: Colors.white,
                   size: 27,
                 ),
                 onPressed: () {
@@ -110,9 +109,9 @@ class TeacherDashboardScreen extends StatelessWidget {
                   child: Container(
                     padding: const EdgeInsets.all(2),
                     decoration: BoxDecoration(
-                      color: _kAccentColor,
+                      color: _accent(context),
                       shape: BoxShape.circle,
-                      border: Border.all(width: 1.3, color: Colors.white),
+                      border: Border.all(width: 1.3, color: _onPrimary(context)),
                     ),
                     constraints: const BoxConstraints(
                       minWidth: 14,
@@ -121,8 +120,8 @@ class TeacherDashboardScreen extends StatelessWidget {
                     child: Center(
                       child: Text(
                         '$notificationCount',
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: _onPrimary(context),
                           fontSize: 9.3,
                           fontWeight: FontWeight.bold,
                         ),
@@ -175,7 +174,7 @@ class TeacherDashboardScreen extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.white,
+        backgroundColor: _surface(context),
         elevation: 4.0,
         onPressed: () {
           Navigator.of(context).push(
@@ -189,7 +188,7 @@ class TeacherDashboardScreen extends StatelessWidget {
           height: 34,
           child: Icon(
             Icons.chat_bubble_outline,
-            color: Color(0xFF5AB04B),
+            color: _accent(context),
             size: 26,
           ),
         ),
@@ -382,18 +381,18 @@ class _DrawerHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final String initials = _getInitials(teacher['name'] ?? '');
     return Container(
-      color: _kPrimaryColor,
+      color: _primary(context),
       padding: const EdgeInsets.symmetric(vertical: 26, horizontal: 16),
       child: Row(
         children: [
           CircleAvatar(
             radius: 27,
-            backgroundColor: Colors.white,
+            backgroundColor: _surface(context),
             child: (teacher['avatarUrl']?.isEmpty ?? true)
                 ? Text(
                     initials,
-                    style: const TextStyle(
-                      color: _kPrimaryColor,
+                    style: TextStyle(
+                      color: _primary(context),
                       fontWeight: FontWeight.bold,
                       fontSize: 23,
                       overflow: TextOverflow.ellipsis,
@@ -408,8 +407,8 @@ class _DrawerHeader extends StatelessWidget {
                       fit: BoxFit.cover,
                       errorBuilder: (_, __, ___) => Text(
                         initials,
-                        style: const TextStyle(
-                          color: _kPrimaryColor,
+                        style: TextStyle(
+                          color: _primary(context),
                           fontWeight: FontWeight.bold,
                           fontSize: 23,
                           overflow: TextOverflow.ellipsis,
@@ -426,8 +425,8 @@ class _DrawerHeader extends StatelessWidget {
               children: [
                 Text(
                   teacher['name'] ?? '',
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: _onPrimary(context),
                     fontWeight: FontWeight.bold,
                     fontSize: 17,
                     overflow: TextOverflow.ellipsis,
@@ -437,8 +436,8 @@ class _DrawerHeader extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   teacher['role'] ?? '',
-                  style: const TextStyle(
-                    color: Colors.white70,
+                  style: TextStyle(
+                    color: _onPrimary(context).withOpacity(0.72),
                     fontSize: 13.3,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -473,16 +472,15 @@ class _DrawerItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(icon, color: _kAccentColor, size: 25),
+      leading: Icon(icon, color: _accent(context), size: 25),
       horizontalTitleGap: 15,
       title: Text(
         label,
-        style: const TextStyle(
-          color: _kPrimaryColor,
-          fontWeight: FontWeight.w600,
-          fontSize: 15.5,
-          overflow: TextOverflow.ellipsis,
-        ),
+        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              color: _onSurface(context),
+              fontWeight: FontWeight.w600,
+              overflow: TextOverflow.ellipsis,
+            ),
         maxLines: 1,
       ),
       onTap: onTap ?? () {},
@@ -508,7 +506,7 @@ class _RedesignedHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      color: Colors.white,
+      color: _surface(context),
       elevation: 2.2,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
       margin: EdgeInsets.zero,
@@ -519,7 +517,7 @@ class _RedesignedHeader extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: isSmall ? 22 : 28,
-              backgroundColor: _kPrimaryColor,
+              backgroundColor: _primary(context),
               child: Text(
                 (teacher['name'] ?? '').trim().isNotEmpty
                     ? (teacher['name']!
@@ -531,7 +529,7 @@ class _RedesignedHeader extends StatelessWidget {
                           .toUpperCase())
                     : '',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: _onPrimary(context),
                   fontWeight: FontWeight.bold,
                   fontSize: isSmall ? 19 : 21,
                   overflow: TextOverflow.ellipsis,
@@ -547,7 +545,7 @@ class _RedesignedHeader extends StatelessWidget {
                   Text(
                     teacher['name'] ?? '',
                     style: TextStyle(
-                      color: _kPrimaryColor,
+                      color: _onSurface(context),
                       fontWeight: FontWeight.bold,
                       fontSize: isSmall ? 15.7 : 18.5,
                       overflow: TextOverflow.ellipsis,
@@ -558,7 +556,7 @@ class _RedesignedHeader extends StatelessWidget {
                   Text(
                     teacher['role'] ?? '',
                     style: TextStyle(
-                      color: Colors.black87,
+                      color: _onSurfaceVariant(context),
                       fontSize: isSmall ? 13 : 14.5,
                       fontWeight: FontWeight.w500,
                       overflow: TextOverflow.ellipsis,
@@ -569,7 +567,7 @@ class _RedesignedHeader extends StatelessWidget {
                   Text(
                     today,
                     style: TextStyle(
-                      color: _kPrimaryColor,
+                      color: _onSurfaceVariant(context),
                       fontWeight: FontWeight.w400,
                       fontSize: isSmall ? 12.3 : 14,
                       overflow: TextOverflow.ellipsis,
@@ -580,7 +578,7 @@ class _RedesignedHeader extends StatelessWidget {
                   Text(
                     "All systems operational. Have a great teaching day!",
                     style: TextStyle(
-                      color: _kPrimaryColor,
+                      color: _onSurfaceVariant(context),
                       fontSize: isSmall ? 12 : 13.1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -708,8 +706,10 @@ class _StatCardRedesigned extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
     return Material(
-      color: Colors.white,
+      color: _surface(context),
       elevation: 1.4,
       borderRadius: BorderRadius.circular(13),
       child: InkWell(
@@ -721,12 +721,12 @@ class _StatCardRedesigned extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Container(
-                decoration: const BoxDecoration(
-                  color: _kAccentColor,
+                decoration: BoxDecoration(
+                  color: _accent(context),
                   shape: BoxShape.circle,
                 ),
                 padding: const EdgeInsets.all(7.3),
-                child: Icon(icon, color: Colors.white, size: 20),
+                child: Icon(icon, color: cs.onSecondary, size: 20),
               ),
               const SizedBox(width: 8),
               Flexible(
@@ -735,10 +735,9 @@ class _StatCardRedesigned extends StatelessWidget {
                   children: [
                     Text(
                       "$count",
-                      style: const TextStyle(
-                        color: _kPrimaryColor,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 17.3,
+                      style: t.titleMedium?.copyWith(
+                        color: cs.onSurface,
+                        fontWeight: FontWeight.w800,
                         overflow: TextOverflow.ellipsis,
                       ),
                       maxLines: 1,
@@ -746,10 +745,8 @@ class _StatCardRedesigned extends StatelessWidget {
                     const SizedBox(height: 1),
                     Text(
                       label,
-                      style: const TextStyle(
-                        color: _kPrimaryColor,
-                        fontWeight: FontWeight.normal,
-                        fontSize: 13.1,
+                      style: t.bodySmall?.copyWith(
+                        color: cs.onSurfaceVariant,
                         overflow: TextOverflow.ellipsis,
                       ),
                       maxLines: 2,
@@ -828,14 +825,13 @@ class _QuickActionsSectionRedesigned extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           "Quick Actions",
-          style: TextStyle(
-            color: _kPrimaryColor,
-            fontWeight: FontWeight.bold,
-            fontSize: 16.3,
-            overflow: TextOverflow.ellipsis,
-          ),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: _onSurface(context),
+                fontWeight: FontWeight.w800,
+                overflow: TextOverflow.ellipsis,
+              ),
           maxLines: 1,
         ),
         const SizedBox(height: 10),
@@ -874,8 +870,10 @@ class _QuickActionCardRedesigned extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
     return Material(
-      color: Colors.white,
+      color: _surface(context),
       elevation: 1.2,
       borderRadius: BorderRadius.circular(11),
       child: InkWell(
@@ -889,13 +887,13 @@ class _QuickActionCardRedesigned extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(icon, color: _kAccentColor, size: isSmall ? 20 : 21.7),
+              Icon(icon, color: _accent(context), size: isSmall ? 20 : 21.7),
               const SizedBox(width: 7.5),
               Flexible(
                 child: Text(
                   label,
                   style: TextStyle(
-                    color: _kPrimaryColor,
+                    color: cs.onSurface,
                     fontWeight: FontWeight.w600,
                     fontSize: isSmall ? 13.5 : 14.7,
                     overflow: TextOverflow.ellipsis,
@@ -927,31 +925,29 @@ class _TodaysClassesSectionRedesigned extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+        Text(
           "Today's Classes",
-          style: TextStyle(
-            color: _kPrimaryColor,
-            fontWeight: FontWeight.bold,
-            fontSize: 16.2,
-            overflow: TextOverflow.ellipsis,
-          ),
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: _onSurface(context),
+                fontWeight: FontWeight.w800,
+                overflow: TextOverflow.ellipsis,
+              ),
           maxLines: 1,
         ),
         const SizedBox(height: 10),
         if (classes.isEmpty)
-          const Card(
-            color: Colors.white,
+          Card(
+            color: _surface(context),
             elevation: 1.2,
             margin: EdgeInsets.only(bottom: 8),
             child: Padding(
               padding: EdgeInsets.all(14),
               child: Text(
                 "You have no classes scheduled for today.",
-                style: TextStyle(
-                  color: _kPrimaryColor,
-                  fontSize: 14,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: _onSurfaceVariant(context),
+                      overflow: TextOverflow.ellipsis,
+                    ),
                 maxLines: 2,
               ),
             ),
@@ -991,13 +987,15 @@ class _ClassCardExpandableRedesigned extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
     return Card(
-      color: Colors.white,
+      color: _surface(context),
       elevation: 1.3,
       margin: const EdgeInsets.only(bottom: 10),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        data: theme.copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 13, vertical: 6),
           childrenPadding: const EdgeInsets.symmetric(
@@ -1007,20 +1005,20 @@ class _ClassCardExpandableRedesigned extends StatelessWidget {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
-          backgroundColor: Colors.white,
+          backgroundColor: _surface(context),
           initiallyExpanded: false,
           title: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                decoration: const BoxDecoration(
-                  color: _kAccentColor,
+                decoration: BoxDecoration(
+                  color: _accent(context),
                   shape: BoxShape.circle,
                 ),
                 padding: const EdgeInsets.all(5.5),
-                child: const Icon(
+                child: Icon(
                   Icons.schedule_rounded,
-                  color: Colors.white,
+                  color: cs.onSecondary,
                   size: 18,
                 ),
               ),
@@ -1032,7 +1030,7 @@ class _ClassCardExpandableRedesigned extends StatelessWidget {
                     Text(
                       className,
                       style: TextStyle(
-                        color: _kPrimaryColor,
+                        color: cs.onSurface,
                         fontWeight: FontWeight.bold,
                         fontSize: isSmall ? 14.3 : 15.3,
                         overflow: TextOverflow.ellipsis,
@@ -1042,7 +1040,7 @@ class _ClassCardExpandableRedesigned extends StatelessWidget {
                     Text(
                       subject,
                       style: TextStyle(
-                        color: _kPrimaryColor,
+                        color: cs.onSurfaceVariant,
                         fontWeight: FontWeight.w600,
                         fontSize: isSmall ? 12.7 : 13.2,
                         overflow: TextOverflow.ellipsis,
@@ -1053,7 +1051,7 @@ class _ClassCardExpandableRedesigned extends StatelessWidget {
                       children: [
                         Icon(
                           Icons.access_time_rounded,
-                          color: _kAccentColor,
+                          color: _accent(context),
                           size: 15,
                         ),
                         const SizedBox(width: 3),
@@ -1061,7 +1059,7 @@ class _ClassCardExpandableRedesigned extends StatelessWidget {
                           child: Text(
                             time,
                             style: TextStyle(
-                              color: _kPrimaryColor,
+                              color: cs.onSurfaceVariant,
                               fontSize: isSmall ? 11.2 : 12.2,
                               fontWeight: FontWeight.normal,
                               overflow: TextOverflow.ellipsis,
@@ -1070,9 +1068,9 @@ class _ClassCardExpandableRedesigned extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(width: 6),
-                        const Icon(
+                        Icon(
                           Icons.wifi_rounded,
-                          color: _kPrimaryColor,
+                          color: cs.onSurfaceVariant,
                           size: 13.5,
                         ),
                       ],
@@ -1096,14 +1094,14 @@ class _ClassCardExpandableRedesigned extends StatelessWidget {
                           Icon(
                             Icons.note_alt_outlined,
                             size: 17,
-                            color: _kAccentColor,
+                            color: _accent(context),
                           ),
                           const SizedBox(width: 7),
                           Flexible(
                             child: Text(
                               notes ?? '',
                               style: TextStyle(
-                                color: _kPrimaryColor,
+                                color: cs.onSurface,
                                 fontSize: isSmall ? 12.0 : 13.0,
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -1119,14 +1117,14 @@ class _ClassCardExpandableRedesigned extends StatelessWidget {
                         Icon(
                           Icons.menu_book_rounded,
                           size: 17,
-                          color: _kAccentColor,
+                          color: _accent(context),
                         ),
                         const SizedBox(width: 7),
                         Flexible(
                           child: Text(
                             "Syllabus: ${syllabus ?? ''}",
                             style: TextStyle(
-                              color: _kPrimaryColor,
+                              color: cs.onSurfaceVariant,
                               fontSize: isSmall ? 11.7 : 12.2,
                               fontWeight: FontWeight.normal,
                               overflow: TextOverflow.ellipsis,

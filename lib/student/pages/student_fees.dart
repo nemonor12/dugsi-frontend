@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 
-// Brand Colors
-const Color kPrimaryColor = Color(0xFF023471); // Dark Blue
-const Color kAccentColor = Color(0xFF5AB04B); // Orange
-const Color kBgColor = Color(0xFFFFFFFF); // White
-const Color kTextColor = kPrimaryColor;
-
 // Dummy Fee Data
 final dummyFeeSummary = {
   'total': 2200.00,
@@ -101,25 +95,26 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
   int? _openTerm;
   bool _paymentHistoryOpen = false;
 
+  ColorScheme get _cs => Theme.of(context).colorScheme;
+  TextTheme get _t => Theme.of(context).textTheme;
+
+  // Compatibility with existing UI code: map legacy color names to theme tokens.
+  Color get kPrimaryColor => _cs.primary;
+  Color get kAccentColor => _cs.secondary;
+  Color get kBgColor => _cs.surface;
+  Color get kTextColor => _cs.onSurface;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: kBgColor,
       appBar: AppBar(
-        backgroundColor: kPrimaryColor,
         elevation: 0,
         centerTitle: true,
         title: const Text(
           'Fees',
-          style: TextStyle(
-            color: kBgColor,
-            fontWeight: FontWeight.bold,
-            fontSize: 22,
-          ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        iconTheme: const IconThemeData(color: kBgColor),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -145,8 +140,8 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
   Widget _buildFeeSummaryCard(Map<String, dynamic> summary) {
     String status = summary['status'];
     Color statusColor = status == 'Paid'
-        ? Colors.green
-        : (status == 'Partial' ? kAccentColor : Colors.red);
+        ? _cs.secondary
+        : (status == 'Partial' ? _cs.tertiary : _cs.error);
 
     return Card(
       color: kBgColor,
@@ -160,12 +155,11 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Fee Summary',
-              style: TextStyle(
-                color: kPrimaryColor,
-                fontWeight: FontWeight.w700,
-                fontSize: 18,
+              style: _t.titleMedium?.copyWith(
+                color: _cs.onSurface,
+                fontWeight: FontWeight.w800,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -222,7 +216,7 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
       children: [
         Text(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             color: kTextColor,
             fontSize: 15,
             fontWeight: FontWeight.w500,
@@ -232,7 +226,7 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
         ),
         Text(
           "\$${amt.toStringAsFixed(2)}",
-          style: const TextStyle(
+          style: TextStyle(
             color: kTextColor,
             fontSize: 15,
             fontWeight: FontWeight.bold,
@@ -249,12 +243,11 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
+        Text(
           'Term/Period Fees',
-          style: TextStyle(
-            color: kPrimaryColor,
-            fontWeight: FontWeight.w700,
-            fontSize: 18,
+          style: _t.titleMedium?.copyWith(
+            color: _cs.onSurface,
+            fontWeight: FontWeight.w800,
           ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -285,10 +278,9 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
                 childrenPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                 title: Text(
                   t['title'],
-                  style: const TextStyle(
-                    color: kPrimaryColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16,
+                  style: _t.titleSmall?.copyWith(
+                    color: _cs.onSurface,
+                    fontWeight: FontWeight.w700,
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -346,10 +338,11 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
             label: Center(
               child: Text(
                 'Fee Type',
-                style: const TextStyle(
-                    color: kPrimaryColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 15),
+                style: TextStyle(
+                  color: _cs.onSurface,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -359,10 +352,11 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
             label: Center(
               child: Text(
                 'Amount',
-                style: const TextStyle(
-                    color: kPrimaryColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 15),
+                style: TextStyle(
+                  color: _cs.onSurface,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -373,10 +367,11 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
             label: Center(
               child: Text(
                 'Paid',
-                style: const TextStyle(
-                    color: kPrimaryColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 15),
+                style: TextStyle(
+                  color: _cs.onSurface,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -387,10 +382,11 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
             label: Center(
               child: Text(
                 'Balance',
-                style: const TextStyle(
-                    color: kPrimaryColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 15),
+                style: TextStyle(
+                  color: _cs.onSurface,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -401,10 +397,11 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
             label: Center(
               child: Text(
                 'Status',
-                style: const TextStyle(
-                    color: kPrimaryColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 15),
+                style: TextStyle(
+                  color: _cs.onSurface,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -443,11 +440,11 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
 
             Color statusColor;
             if (row['status'] == 'Paid') {
-              statusColor = Colors.green;
+              statusColor = _cs.secondary;
             } else if (row['status'] == 'Partial') {
-              statusColor = kAccentColor;
+              statusColor = _cs.tertiary;
             } else {
-              statusColor = Colors.red;
+              statusColor = _cs.error;
             }
             return DataRow(
               cells: [
@@ -455,7 +452,7 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
                   Center(
                     child: Text(
                       typeStr,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: kTextColor,
                         fontSize: 15,
                         fontWeight: FontWeight.w500,
@@ -469,7 +466,7 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
                   Center(
                     child: Text(
                       '\$${amount.toStringAsFixed(2)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: kTextColor,
                         fontWeight: FontWeight.w500,
                         fontSize: 15,
@@ -483,7 +480,7 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
                   Center(
                     child: Text(
                       '\$${paid.toStringAsFixed(2)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: kTextColor,
                         fontWeight: FontWeight.w500,
                         fontSize: 15,
@@ -497,7 +494,7 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
                   Center(
                     child: Text(
                       '\$${balance.toStringAsFixed(2)}',
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: kTextColor,
                         fontWeight: FontWeight.w500,
                         fontSize: 15,
@@ -547,12 +544,12 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
         child: ExpansionTile(
           tilePadding: const EdgeInsets.symmetric(horizontal: 14),
           childrenPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
-          title: const Text(
+          title: Text(
             'Payment History',
-            style: TextStyle(
-                color: kPrimaryColor,
-                fontWeight: FontWeight.w600,
-                fontSize: 16),
+            style: _t.titleSmall?.copyWith(
+              color: _cs.onSurface,
+              fontWeight: FontWeight.w700,
+            ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           ),
@@ -579,10 +576,10 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
                         const SizedBox(width: 7),
                         Text(
                           'Receipt: ${p['receipt']}',
-                          style: const TextStyle(
-                              color: kTextColor,
-                              fontWeight: FontWeight.w600,
-                              fontSize: 13),
+                          style: _t.labelLarge?.copyWith(
+                            color: _cs.onSurface,
+                            fontWeight: FontWeight.w700,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
@@ -601,21 +598,20 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
                     const SizedBox(height: 5),
                     Row(
                       children: [
-                        const Text(
+                        Text(
                           'Amount: ',
-                          style: TextStyle(
-                              color: kPrimaryColor,
-                              fontWeight: FontWeight.w500,
-                              fontSize: 14),
+                          style: _t.bodyMedium?.copyWith(
+                            color: _cs.onSurfaceVariant,
+                            fontWeight: FontWeight.w600,
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
                         Text(
                           '\$${(p['amount'] as num).toStringAsFixed(2)}',
-                          style: const TextStyle(
+                          style: _t.bodyMedium?.copyWith(
                             color: kAccentColor,
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -623,9 +619,8 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
                         const SizedBox(width: 16),
                         Text(
                           'Method: ${p['method']}',
-                          style: const TextStyle(
-                            color: kTextColor,
-                            fontSize: 13,
+                          style: _t.bodySmall?.copyWith(
+                            color: _cs.onSurfaceVariant,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -655,12 +650,11 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Important Notes',
-              style: TextStyle(
-                color: kPrimaryColor,
-                fontWeight: FontWeight.bold,
-                fontSize: 16.5,
+              style: _t.titleSmall?.copyWith(
+                color: _cs.onSurface,
+                fontWeight: FontWeight.w800,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -691,10 +685,8 @@ class _StudentFeesScreenState extends State<StudentFeesScreen> {
         Expanded(
           child: Text(
             text,
-            style: const TextStyle(
-              color: kTextColor,
-              fontSize: 14.5,
-              fontWeight: FontWeight.w400,
+            style: _t.bodyMedium?.copyWith(
+              color: _cs.onSurfaceVariant,
             ),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,

@@ -11,15 +11,14 @@ import 'package:kobac/shared/pages/login_screen.dart';
 
 
 class AppDrawer extends StatelessWidget {
-  static const Color drawerBackground = Colors.white; // changed to white
-  static const Color accentOrange = Color(0xFF5AB04B);
-  static const Color textWhite = Color(0xFF023471); // Changed for contrast on white bg
-  static const Color dividerColor = Color(0x1103045E); // Primary color w/ 0.07 opacity
-
   const AppDrawer({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final t = theme.textTheme;
+
     // Drawer width for responsiveness and mobile overflow safety
     final double drawerWidth = MediaQuery.of(context).size.width * 0.85;
 
@@ -27,7 +26,7 @@ class AppDrawer extends StatelessWidget {
       width: drawerWidth > 340 ? 340 : drawerWidth,
       child: SafeArea(
         child: Container(
-          color: drawerBackground,
+          color: cs.surface,
           child: LayoutBuilder(
             builder: (context, constraints) {
               return Column(
@@ -43,29 +42,26 @@ class AppDrawer extends StatelessWidget {
                           const CircleAvatar(
                             radius: 30,
                             backgroundImage: AssetImage('assets/images/profile.jpg'),
-                            backgroundColor: Color(0xFFF1F2F6),
+                            backgroundColor: Colors.transparent,
                           ),
                           const SizedBox(width: 18),
                           Expanded(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
-                              children: const [
+                              children: [
                                 Text(
                                   'Mohamed Omar',
-                                  style: TextStyle(
-                                    color: textWhite,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 18,
+                                  style: t.titleMedium?.copyWith(
+                                    color: cs.onSurface,
+                                    fontWeight: FontWeight.w800,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                                SizedBox(height: 4),
+                                const SizedBox(height: 4),
                                 Text(
                                   'mohamedomar@gmail.com',
-                                  style: TextStyle(
-                                    color: Colors.black54,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
+                                  style: t.bodySmall?.copyWith(
+                                    color: cs.onSurfaceVariant,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   maxLines: 1,
@@ -77,8 +73,8 @@ class AppDrawer extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const Divider(
-                    color: dividerColor,
+                  Divider(
+                    color: cs.outline.withOpacity(0.18),
                     thickness: 1.2,
                     height: 1,
                   ),
@@ -177,8 +173,8 @@ class AppDrawer extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const Divider(
-                    color: dividerColor,
+                  Divider(
+                    color: cs.outline.withOpacity(0.18),
                     thickness: 1.2,
                     height: 1,
                   ),
@@ -210,10 +206,6 @@ class AppDrawer extends StatelessWidget {
 }
 
 class _DrawerItem extends StatelessWidget {
-  static const Color accentOrange = Color(0xFF5AB04B);
-  static const Color textDark = Color(0xFF023471);
-  static const Color tileHighlight = Color(0x29F35B04); // Orange slight opacity highlight
-
   final IconData icon;
   final String label;
   final VoidCallback? onTap;
@@ -229,10 +221,13 @@ class _DrawerItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color accentColor = accentOrange;
-    // Always use orange for icon color
-    final Color iconColor = accentOrange;
-    final Color labelColor = isLogout ? accentOrange : textDark;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final t = theme.textTheme;
+
+    final Color accentColor = isLogout ? cs.error : cs.secondary;
+    final Color iconColor = accentColor;
+    final Color labelColor = isLogout ? cs.error : cs.onSurface;
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -249,10 +244,9 @@ class _DrawerItem extends StatelessWidget {
           ),
           title: Text(
             label,
-            style: TextStyle(
+            style: t.bodyLarge?.copyWith(
               color: labelColor,
-              fontSize: 16,
-              fontWeight: isLogout ? FontWeight.bold : FontWeight.w500,
+              fontWeight: isLogout ? FontWeight.w800 : FontWeight.w600,
             ),
             overflow: TextOverflow.ellipsis,
           ),

@@ -48,10 +48,14 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
 
   @override
   Widget build(BuildContext context) {
-    const blue = Color(0xFF2563EB);
-    const green = Color(0xFF22B07D);
-    const yellow = Color(0xFFFC9B03);
-    const red = Color(0xFFFD415B);
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final t = theme.textTheme;
+
+    final blue = cs.primary;
+    final green = cs.secondary;
+    final yellow = cs.tertiary;
+    final red = cs.error;
 
     const borderRadius = BorderRadius.all(Radius.circular(20));
     const statIconSize = 46.0;
@@ -61,7 +65,7 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
         width: statIconSize,
         height: statIconSize,
         decoration: BoxDecoration(
-          color: color?.withOpacity(0.12) ?? Colors.grey.withOpacity(0.10),
+          color: (color ?? cs.onSurface).withOpacity(0.10),
           shape: BoxShape.circle,
         ),
         child: Icon(icon, color: color ?? blue, size: 28),
@@ -80,16 +84,16 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 22, horizontal: 16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: cs.surface,
             borderRadius: borderRadius,
             border: borderColor != null
                 ? Border.all(color: borderColor, width: 2)
                 : null,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 12,
-                offset: const Offset(0, 2),
+                color: theme.shadowColor.withOpacity(0.06),
+                blurRadius: 18,
+                offset: const Offset(0, 10),
               ),
             ],
           ),
@@ -100,10 +104,9 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
               const SizedBox(height: 12),
               Text(
                 label,
-                style: const TextStyle(
-                  color: Color(0xFF1A1A1A),
-                  fontWeight: FontWeight.w600,
-                  fontSize: 15,
+                style: t.titleSmall?.copyWith(
+                  color: cs.onSurface,
+                  fontWeight: FontWeight.w700,
                 ),
                 textAlign: TextAlign.center,
               ),
@@ -130,13 +133,13 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
           margin: const EdgeInsets.symmetric(vertical: 7),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: cs.surface,
             borderRadius: borderRadius,
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
-                blurRadius: 10,
-                offset: const Offset(0, 2),
+                color: theme.shadowColor.withOpacity(0.05),
+                blurRadius: 16,
+                offset: const Offset(0, 8),
               ),
             ],
           ),
@@ -145,7 +148,7 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
               // Defensive for unreachable image url, fallback to initials/avatar
               CircleAvatar(
                 radius: 26,
-                backgroundColor: const Color(0xFFD9E6FB),
+                backgroundColor: cs.primary.withOpacity(0.12),
                 backgroundImage: NetworkImage(avatarUrl),
                 onBackgroundImageError: (_, __) {}, // Hide errors, fallback color
                 child: avatarUrl.isEmpty
@@ -159,10 +162,9 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
                                 .join()
                                 .toUpperCase()
                             : "?",
-                        style: const TextStyle(
-                          color: Color(0xFF2563EB),
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
+                        style: t.titleMedium?.copyWith(
+                          color: blue,
+                          fontWeight: FontWeight.w800,
                         ),
                       )
                     : null,
@@ -174,20 +176,15 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
                   children: [
                     Text(
                       name,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF1A1A1A),
-                        fontSize: 16,
+                      style: t.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: cs.onSurface,
                       ),
                     ),
                     const SizedBox(height: 5),
                     Text(
                       message,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w400,
-                        color: Color(0xFF8291AA),
-                        fontSize: 13.5,
-                      ),
+                      style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                       overflow: TextOverflow.ellipsis,
                     ),
                   ],
@@ -202,7 +199,9 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
                     style: TextStyle(
                       fontWeight: FontWeight.w500,
                       fontSize: 12,
-                      color: unread ? blue : const Color(0xFFBCC1CD),
+                      color: unread
+                          ? blue
+                          : cs.onSurfaceVariant.withOpacity(0.60),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -218,10 +217,9 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
                       ),
                       child: Text(
                         '$unreadCount',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                        style: t.labelMedium?.copyWith(
+                          color: cs.onPrimary,
+                          fontWeight: FontWeight.w800,
                         ),
                       ),
                     ),
@@ -302,7 +300,6 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
 
     return SafeArea(
       child: Scaffold(
-        backgroundColor: Colors.white,
         drawer: const AppDrawer(),
         body: CustomScrollView(
           physics: const BouncingScrollPhysics(),
@@ -328,11 +325,7 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
                               onPressed: () {
                                 Scaffold.of(context).openDrawer();
                               },
-                              icon: const Icon(
-                                Icons.menu,
-                                size: 28,
-                                color: Color(0xFF1A1A1A),
-                              ),
+                              icon: Icon(Icons.menu, size: 28, color: cs.onSurface),
                               splashRadius: 24,
                               tooltip: "Menu",
                             ),
@@ -345,10 +338,10 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
                                 ),
                               );
                             },
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.notifications_none,
                               size: 26,
-                              color: Color(0xFF1A1A1A),
+                              color: cs.onSurface,
                             ),
                             splashRadius: 24,
                             tooltip: "Notifications",
@@ -357,14 +350,13 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
                       ),
                     ),
                     // Page Title
-                    const Padding(
+                    Padding(
                       padding: EdgeInsets.only(top: 4, bottom: 18),
                       child: Text(
                         "Dashboard",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 26,
-                          color: Color(0xFF1A1A1A),
+                        style: t.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: cs.onSurface,
                         ),
                         textAlign: TextAlign.left,
                       ),
@@ -455,12 +447,11 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
                 bottom: 10,
               ),
               sliver: SliverToBoxAdapter(
-                child: const Text(
+                child: Text(
                   "Messages",
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 19,
-                    color: Color(0xFF16213E),
+                  style: t.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: cs.onSurface,
                   ),
                   textAlign: TextAlign.left,
                 ),
@@ -500,7 +491,7 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
           ],
         ),
         floatingActionButton: FloatingActionButton(
-          backgroundColor: Colors.white,
+          backgroundColor: cs.surface,
           elevation: 4.0,
           onPressed: () {
             Navigator.of(context).push(
@@ -514,7 +505,7 @@ class _SchoolAdminScreenState extends State<SchoolAdminScreen> {
             height: 34,
             child: Icon(
               Icons.chat_bubble_outline,
-              color: Color(0xFF5AB04B),
+              color: cs.secondary,
               size: 26,
             ),
           ),

@@ -148,6 +148,8 @@ class AppDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
     return Drawer(
       child: SafeArea(
         child: ListView.separated(
@@ -159,12 +161,12 @@ class AppDrawer extends StatelessWidget {
           itemBuilder: (context, index) {
             final item = _items[index];
             return ListTile(
-              leading: Icon(item.icon, color: const Color(0xFF5AB04B)),
+              leading: Icon(item.icon, color: cs.secondary),
               title: Text(
                 item.label,
-                style: const TextStyle(
-                  color: Color(0xFF023471),
-                  fontWeight: FontWeight.w500,
+                style: t.bodyLarge?.copyWith(
+                  color: cs.onSurface,
+                  fontWeight: FontWeight.w600,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,

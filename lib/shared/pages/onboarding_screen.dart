@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:kobac/shared/pages/home_screen.dart';
 import 'package:kobac/shared/pages/login_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -38,9 +37,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
+    final cs = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
 
+    return Scaffold(
       body: SafeArea(
         child: Stack(
           children: [
@@ -66,10 +66,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       const SizedBox(height: 40),
                       Text(
                         page["title"]!,
-                        style: const TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.black87,
+                        style: t.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          color: cs.onBackground,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -77,10 +76,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       const SizedBox(height: 12),
                       Text(
                         page["subtitle"]!,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          color: Colors.grey,
-                        ),
+                        style: t.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
                         textAlign: TextAlign.center,
                       ),
                     ],
@@ -100,11 +96,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   SmoothPageIndicator(
                     controller: _controller,
                     count: pages.length,
-                    effect: const ExpandingDotsEffect(
+                    effect: ExpandingDotsEffect(
                       expansionFactor: 4,
                       dotHeight: 10,
                       dotWidth: 10,
-                      activeDotColor: Color(0xFFF04D07),
+                      activeDotColor: cs.primary,
+                      dotColor: cs.outline.withOpacity(0.25),
+                      spacing: 8,
                     ),
                   ),
 
@@ -129,24 +127,14 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ),
                             );
                           },
-                          child: const Text(
+                          child: Text(
                             "Skip",
-                            style: TextStyle(fontSize: 16, color: Colors.grey),
+                            style: t.labelLarge?.copyWith(color: cs.onSurfaceVariant),
                           ),
                         ),
 
                         /// NEXT or GET STARTED
-                        ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Color(0xFFF04D07),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 30,
-                              vertical: 12,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(25),
-                            ),
-                          ),
+                        FilledButton(
                           onPressed: () async {
                             final prefs = await SharedPreferences.getInstance();
                             await prefs.setBool('is_first_launch', false);
@@ -160,10 +148,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           },
                           child: Text(
                             isLastPage ? "Get Started" : "Next",
-                            style: const TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                            ),
+                            style: t.labelLarge,
                           ),
                         ),
                       ],

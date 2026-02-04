@@ -114,20 +114,18 @@ class StudentDashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
           "Dashboard",
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: Colors.white),
         ),
-        backgroundColor: const Color(0xFF023471),
-        iconTheme: const IconThemeData(color: Colors.white),
-        elevation: 1,
       ),
       drawer: AppDrawer(), // use the separated widget as AppDrawer
-      backgroundColor: Colors.white,
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
@@ -171,10 +169,9 @@ class StudentDashboardScreen extends StatelessWidget {
               // ----------- Notices Section -----------
               Text(
                 "Notices",
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF023471),
+                style: t.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: cs.onBackground,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -198,10 +195,9 @@ class StudentDashboardScreen extends StatelessWidget {
               // ----------- Attendance Summary -----------
               Text(
                 "Attendance Summary",
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF023471),
+                style: t.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: cs.onBackground,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -236,27 +232,28 @@ class _ClickableFeatureCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Color deepBlue = const Color(0xFF023471);
-    final Color orange = const Color(0xFF5AB04B);
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final t = theme.textTheme;
 
     return InkWell(
       borderRadius: BorderRadius.circular(16),
       onTap: onTap,
-      splashColor: orange.withOpacity(0.12),
-      highlightColor: orange.withOpacity(0.07),
+      splashColor: cs.secondary.withOpacity(0.12),
+      highlightColor: cs.secondary.withOpacity(0.07),
       child: Container(
         height: height ?? 108,
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: cs.surface,
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: deepBlue.withOpacity(0.08),
-              blurRadius: 12,
-              offset: const Offset(0, 3),
+              color: theme.shadowColor.withOpacity(0.08),
+              blurRadius: 18,
+              offset: const Offset(0, 8),
             ),
           ],
-          border: Border.all(color: orange.withOpacity(0.09), width: 1),
+          border: Border.all(color: cs.outline.withOpacity(0.14), width: 1),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
@@ -264,12 +261,12 @@ class _ClickableFeatureCard extends StatelessWidget {
             children: [
               Container(
                 decoration: BoxDecoration(
-                  color: orange.withOpacity(0.09),
+                  color: cs.secondary.withOpacity(0.12),
                   shape: BoxShape.circle,
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(7.0),
-                  child: Icon(icon, color: orange, size: 22),
+                  child: Icon(icon, color: cs.secondary, size: 22),
                 ),
               ),
               const SizedBox(width: 12),
@@ -280,11 +277,10 @@ class _ClickableFeatureCard extends StatelessWidget {
                   children: [
                     Text(
                       title,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: deepBlue,
-                        letterSpacing: 0.1,
+                      style: t.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: cs.onSurface,
+                        letterSpacing: -0.1,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -292,12 +288,7 @@ class _ClickableFeatureCard extends StatelessWidget {
                     const SizedBox(height: 5),
                     Text(
                       subtitle,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: deepBlue.withOpacity(0.78),
-                        fontWeight: FontWeight.w400,
-                        letterSpacing: 0.04,
-                      ),
+                      style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -320,11 +311,23 @@ class _NoticeCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      elevation: 1,
-      shadowColor: Colors.black12,
-      borderRadius: BorderRadius.circular(10),
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final t = theme.textTheme;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: cs.surface,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: cs.outline.withOpacity(0.14)),
+        boxShadow: [
+          BoxShadow(
+            color: theme.shadowColor.withOpacity(0.06),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -332,7 +335,7 @@ class _NoticeCard extends StatelessWidget {
             width: 4,
             height: 60,
             decoration: BoxDecoration(
-              color: const Color(0xFF5AB04B),
+              color: cs.secondary,
               borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(10),
                 bottomLeft: Radius.circular(10),
@@ -347,10 +350,9 @@ class _NoticeCard extends StatelessWidget {
                 children: [
                   Text(
                     notice.title,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                      color: Color(0xFF023471),
+                    style: t.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: cs.onSurface,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -358,20 +360,16 @@ class _NoticeCard extends StatelessWidget {
                   const SizedBox(height: 4),
                   Text(
                     notice.description,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: Color(0xFF023471),
-                    ),
+                    style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),
                   const SizedBox(height: 4),
                   Text(
                     notice.date,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF5AB04B),
-                      fontWeight: FontWeight.w500,
+                    style: t.labelMedium?.copyWith(
+                      color: cs.secondary,
+                      fontWeight: FontWeight.w600,
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -407,11 +405,23 @@ class _AttendanceSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      elevation: 2,
-      shadowColor: Colors.black12,
-      borderRadius: BorderRadius.circular(12),
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final t = theme.textTheme;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: cs.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: cs.outline.withOpacity(0.14)),
+        boxShadow: [
+          BoxShadow(
+            color: theme.shadowColor.withOpacity(0.06),
+            blurRadius: 18,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 18),
         child: Column(
@@ -419,10 +429,9 @@ class _AttendanceSummaryCard extends StatelessWidget {
           children: [
             Text(
               "${(percent * 100).toStringAsFixed(1)}%",
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF023471),
+              style: t.headlineSmall?.copyWith(
+                fontWeight: FontWeight.w800,
+                color: cs.onSurface,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -434,10 +443,8 @@ class _AttendanceSummaryCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
                 child: LinearProgressIndicator(
                   value: percent,
-                  backgroundColor: const Color(0xFF023471).withOpacity(0.12),
-                  valueColor: const AlwaysStoppedAnimation<Color>(
-                    Color(0xFF5AB04B),
-                  ),
+                  backgroundColor: cs.primary.withOpacity(0.12),
+                  valueColor: AlwaysStoppedAnimation<Color>(cs.secondary),
                   minHeight: 8,
                 ),
               ),
@@ -447,11 +454,7 @@ class _AttendanceSummaryCard extends StatelessWidget {
               percent >= 0.75
                   ? "Good attendance this month."
                   : "Low attendance, please attend more.",
-              style: const TextStyle(
-                fontSize: 13,
-                color: Color(0xFF023471),
-                fontWeight: FontWeight.w400,
-              ),
+              style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),

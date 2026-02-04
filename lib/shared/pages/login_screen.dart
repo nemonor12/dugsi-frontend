@@ -124,9 +124,13 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final offWhite = Colors.grey[300];
-    final orange = const Color(0xFF5AB04B);
-    final darkBlue = const Color(0xFF023471);
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final t = theme.textTheme;
+
+    final offWhite = cs.background;
+    final accent = cs.secondary;
+    final primary = cs.primary;
 
     final double cardWidth = MediaQuery.of(context).size.width * 0.88;
     final double circleDiameter = MediaQuery.of(context).size.width * 0.55;
@@ -146,9 +150,9 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                   width: circleDiameter,
                   height: circleDiameter,
                   decoration: BoxDecoration(
-                    color: orange,
+                    color: accent.withOpacity(0.15),
                     shape: BoxShape.circle,
-                    border: Border.all(color: darkBlue, width: circleBorderWidth),
+                    border: Border.all(color: primary.withOpacity(0.2), width: circleBorderWidth),
                   ),
                 ),
               ),
@@ -162,9 +166,9 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                   width: circleDiameter,
                   height: circleDiameter,
                   decoration: BoxDecoration(
-                    color: orange,
+                    color: accent.withOpacity(0.15),
                     shape: BoxShape.circle,
-                    border: Border.all(color: darkBlue, width: circleBorderWidth),
+                    border: Border.all(color: primary.withOpacity(0.2), width: circleBorderWidth),
                   ),
                 ),
               ),
@@ -176,22 +180,16 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                   width: cardWidth,
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: cs.surface,
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.grey.shade500,
-                        offset: const Offset(4.0, 4.0),
-                        blurRadius: 15,
-                        spreadRadius: 1,
-                      ),
-                      BoxShadow(
-                        color: Colors.white,
-                        offset: const Offset(-4.0, -4.0),
-                        blurRadius: 15,
-                        spreadRadius: 1,
+                        color: theme.shadowColor.withOpacity(0.10),
+                        offset: const Offset(0, 10),
+                        blurRadius: 28,
                       ),
                     ],
+                    border: Border.all(color: cs.outline.withOpacity(0.15)),
                   ),
                   child: Form(
                     key: _formKey,
@@ -200,14 +198,10 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                       children: [
                         Text(
                           "Login",
-                          style: TextStyle(
-                            color: darkBlue,
-                            fontSize: 35,
-                            fontWeight: FontWeight.w700,
-                            fontFamily: Theme.of(
-                              context,
-                            ).textTheme.titleLarge?.fontFamily,
-                            letterSpacing: 0.2,
+                          style: t.headlineMedium?.copyWith(
+                            color: cs.onSurface,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: -0.2,
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -215,37 +209,10 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                         TextFormField(
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
-                          decoration: InputDecoration(
+                          decoration: const InputDecoration(
                             hintText: 'Email / ID',
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 18,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: const BorderSide(
-                                color: Color(0xFFE0E4EC),
-                                width: 1.5,
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: const BorderSide(
-                                color: Color(0xFFE0E4EC),
-                                width: 1.5,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                color: darkBlue,
-                                width: 1.8,
-                              ),
-                            ),
-                            filled: true,
-                            fillColor: Colors.white,
+                            prefixIcon: Icon(Icons.person_outline_rounded),
                           ),
-                          style: TextStyle(fontSize: 16, color: darkBlue),
                           autofillHints: const [
                             AutofillHints.username,
                             AutofillHints.email,
@@ -258,37 +225,10 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                         TextFormField(
                           controller: _passwordController,
                           obscureText: true,
-                          decoration: InputDecoration(
+                          decoration: const InputDecoration(
                             hintText: 'Password',
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 18,
-                            ),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: const BorderSide(
-                                color: Color(0xFFE0E4EC),
-                                width: 1.5,
-                              ),
-                            ),
-                            enabledBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: const BorderSide(
-                                color: Color(0xFFE0E4EC),
-                                width: 1.5,
-                              ),
-                            ),
-                            focusedBorder: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                              borderSide: BorderSide(
-                                color: darkBlue,
-                                width: 1.8,
-                              ),
-                            ),
-                            filled: true,
-                            fillColor: Colors.white,
+                            prefixIcon: Icon(Icons.lock_outline_rounded),
                           ),
-                          style: TextStyle(fontSize: 16, color: darkBlue),
                           autofillHints: const [AutofillHints.password],
                           validator: (value) => value == null || value.isEmpty
                               ? "Please enter your password"
@@ -298,29 +238,14 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                           const SizedBox(height: 16),
                           Text(
                             _loginError!,
-                            style: const TextStyle(
-                              color: Colors.red,
-                              fontSize: 15,
-                            ),
+                            style: t.bodyMedium?.copyWith(color: cs.error),
                           ),
                         ],
                         const SizedBox(height: 24),
                         SizedBox(
                           width: double.infinity,
                           height: 60,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: darkBlue,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              elevation: 1,
-                              shadowColor: darkBlue.withOpacity(0.10),
-                              textStyle: const TextStyle(
-                                fontSize: 17,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+                          child: FilledButton(
                             onPressed: _isLoading
                                 ? null
                                 : () {
@@ -340,7 +265,6 @@ class _LoginPageState extends State<LoginPage> with TickerProviderStateMixin {
                                 : const Text(
                                     'Login',
                                     style: TextStyle(
-                                      color: Colors.white,
                                       fontWeight: FontWeight.w600,
                                       letterSpacing: 0.1,
                                     ),
